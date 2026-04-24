@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Analyst (Project Performance)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1F3A; --blue: #1A4B8C; --mid: #2E75B6;
+    --accent: #00C2CB; --light: #F0F6FF; --white: #FFFFFF;
+    --gray: #6B7A90; --border: #D0DFF0;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: #EBF2FA; color: #1A2A3A; min-height: 100vh; padding: 40px 20px; }
+  .page { max-width: 860px; margin: 0 auto; animation: fadeUp .6s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .header { background: var(--navy); border-radius: 16px 16px 0 0; padding: 44px 48px 36px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(0,194,203,.18) 0%, transparent 70%); }
+  .header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--mid)); }
+  .tag { display: inline-block; background: rgba(0,194,203,.15); color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0,194,203,.3); margin-bottom: 16px; }
+  .job-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; color: var(--white); line-height: 1.15; }
+  .meta-bar { background: var(--blue); padding: 18px 48px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .meta-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: rgba(255,255,255,.75); }
+  .meta-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .meta-item strong { color: var(--white); font-weight: 500; }
+  .body { background: var(--white); padding: 44px 48px; display: grid; gap: 36px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .summary-text { font-size: 15px; line-height: 1.8; color: #2A3A4A; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .info-card { background: var(--light); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+  .info-card .label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .info-card .value { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.5; }
+  .resp-group { margin-bottom: 24px; }
+  .resp-group:last-child { margin-bottom: 0; }
+  .group-title { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); background: var(--light); border-left: 3px solid var(--accent); padding: 7px 12px; border-radius: 0 6px 6px 0; margin-bottom: 12px; }
+  .resp-list, .qual-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .resp-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .resp-list li::before { content: ''; width: 7px; height: 7px; min-width: 7px; border-radius: 2px; background: var(--accent); margin-top: 7px; }
+  .qual-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .qual-list li::before { content: '✓'; color: var(--mid); font-weight: 700; font-size: 13px; margin-top: 2px; min-width: 16px; }
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill { background: var(--light); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: var(--blue); transition: background .2s, border-color .2s; cursor: default; }
+  .skill-pill:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+  .footer { background: var(--navy); border-radius: 0 0 16px 16px; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; }
+  .footer .f-left, .footer .f-right { font-size: 12px; color: rgba(255,255,255,.45); }
+  .footer strong { color: rgba(255,255,255,.75); }
+  @media (max-width: 600px) { .header, .body, .meta-bar, .footer { padding-left: 24px; padding-right: 24px; } .job-title { font-size: 26px; } .info-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="tag">Reporting &amp; Performance Analytics</div>
+    <h1 class="job-title">Data Analyst<br>(Project Performance)</h1>
+  </div>
+
+  <div class="meta-bar">
+    <div class="meta-item"><span class="dot"></span><strong>Department:</strong>&nbsp; PMO – Reporting &amp; Performance Analytics</div>
+    <div class="meta-item"><span class="dot"></span><strong>Employment:</strong>&nbsp; Full-Time</div>
+    <div class="meta-item"><span class="dot"></span><strong>Experience:</strong>&nbsp; 3+ Years</div>
+    <div class="meta-item"><span class="dot"></span><strong>Certifications:</strong>&nbsp; Microsoft PL-300 Preferred · CAPM a Plus</div>
+  </div>
+
+  <div class="body">
+
+    <div>
+      <div class="section-label">Position Summary</div>
+      <p class="summary-text">
+        The Data Analyst (Project Performance) is a technically focused analytics role within the organization's hyperscale PMO Reporting and Performance Analytics function, responsible for extracting, transforming, modeling, and analyzing raw project performance data from across the organization's hyperscale fiber program portfolio to produce accurate, timely, and insight-rich analytics that drive better delivery decisions. Reporting to the VP of Program Management and working in close collaboration with the PMO Analyst and Portfolio Manager, this role goes deeper than standard reporting — using SQL, Python, Power BI, and advanced Excel to build structured data pipelines, clean and validate multi-source project datasets, perform statistical trend analysis on delivery performance, and develop predictive insights that give the organization's leadership early visibility into schedule risk, cost trajectory, productivity trends, and quality performance across bulk fiber splicing, ISP/OSP installation, OTDR testing, and data center interconnect programs. While the PMO Analyst owns dashboard presentation and portfolio reporting, the Data Analyst (Project Performance) owns the underlying data infrastructure, analytical models, and quantitative performance insights that make those outputs accurate and meaningful.
+      </p>
+    </div>
+
+    <div>
+      <div class="section-label">Position Details</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Location</div>
+          <div class="value">Corporate HQ / Hybrid</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Certifications Required</div>
+          <div class="value">Microsoft PL-300 Power BI Data Analyst Associate Preferred · CAPM a Plus · Google Data Analytics Certificate Accepted</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Minimum Experience</div>
+          <div class="value">3+ years Data Analysis · SQL &amp; Python Required · Construction or Infrastructure PMO Preferred</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Education</div>
+          <div class="value">Bachelor's in Data Analytics, Information Systems, Statistics, or Computer Science · Business Analytics Accepted · Master's Preferred</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Key Responsibilities</div>
+
+      <div class="resp-group">
+        <div class="group-title">Data Pipeline Development &amp; Management</div>
+        <ul class="resp-list">
+          <li>Design, build, and maintain structured data pipelines that extract, transform, and load (ETL) raw project performance data from multiple source systems — including Oracle Primavera P6 schedule exports, cost tracking spreadsheets, EVM reporting tools, daily field reports, subcontractor invoicing systems, and quality inspection logs — into the organization's centralized PMO data repository for analysis and reporting</li>
+          <li>Develop and maintain automated data ingestion workflows using Python and SQL — reducing manual data collection effort for Program Managers and Project Coordinators, improving data refresh frequency, and minimizing data entry errors across the organization's portfolio performance data collection process</li>
+          <li>Build and maintain data transformation scripts that standardize, clean, and validate raw performance data from heterogeneous sources — resolving inconsistencies in field naming, date formatting, unit measurement, and coding conventions before data is loaded into the organization's analytics environment</li>
+          <li>Maintain the schema and data model underlying the organization's PMO analytics environment — defining table structures, relationships, calculated fields, and aggregation logic that support accurate and consistent KPI calculations across schedule, cost, EVM, risk, and quality performance dimensions</li>
+          <li>Monitor data pipeline health and integrity on a daily basis — identifying and resolving data load failures, missing data submissions, broken connections, and calculation errors before they affect the accuracy of PMO dashboards and performance reports</li>
+          <li>Document all data pipeline processes, transformation logic, data source definitions, and schema structures in the organization's PMO data dictionary — ensuring all analytical outputs are fully traceable and reproducible by other members of the Reporting and Performance Analytics team</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Project Performance Data Analysis</div>
+        <ul class="resp-list">
+          <li>Perform deep quantitative analysis of project performance data across the organization's hyperscale fiber program portfolio — analyzing schedule performance trends (SPI, float erosion, milestone slip rates), cost performance trends (CPI, cost-to-complete variance, burn rate), productivity metrics (linear footage installed per crew-day, splice throughput rates, OTDR pass/fail rates), and quality performance metrics (defect rates, re-work frequencies, punch list close-out rates) at the program, project, and workstream level</li>
+          <li>Conduct statistical trend analysis on portfolio performance data — applying regression analysis, moving averages, variance decomposition, and correlation analysis to identify leading performance indicators, seasonal productivity patterns, and systemic delivery risk factors that recurring across the organization's hyperscale programs</li>
+          <li>Develop predictive analytics models — using historical project performance data to build forecasting models for schedule completion probability, cost-at-completion trajectories, productivity decline risk, and resource demand projections that provide the organization's leadership with quantitative forward-looking delivery intelligence</li>
+          <li>Perform root cause analysis on portfolio KPI anomalies — investigating data outliers, sudden performance deterioration events, and unexpected variance patterns across active programs, and producing structured analytical findings reports that identify underlying drivers and recommend targeted PMO interventions</li>
+          <li>Analyze earned value management (EVM) data across the portfolio — calculating and trend-analyzing PV, EV, AC, SV, CV, SPI, CPI, TCPI, and EAC metrics at the program and portfolio level, and providing analytical commentary on performance trajectory and forecast reliability to the PMO Analyst and Portfolio Manager</li>
+          <li>Support Program Managers with data-driven delivery insights — responding to analytical requests from Program Managers with structured data analysis, performance benchmarking against similar completed programs, and quantitative risk exposure assessments that support field-level decision-making on active hyperscale assignments</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Advanced Reporting &amp; Visualization</div>
+        <ul class="resp-list">
+          <li>Design and develop advanced Power BI reports and interactive dashboards — building complex data models with DAX measures, calculated columns, and multi-table relationships that support the full range of PMO performance reporting requirements across schedule, cost, EVM, resource, risk, and quality dimensions</li>
+          <li>Develop drill-through analytics capabilities within the organization's Power BI environment — enabling PMO leadership, Portfolio Manager, and Program Directors to investigate portfolio-level KPI anomalies down to the program, project, workstream, and activity level through interactive report navigation without requiring separate analytical requests</li>
+          <li>Produce structured analytical reports that go beyond standard status dashboards — including performance benchmarking analyses, program comparison studies, productivity normalization reports, and delivery efficiency analyses that provide qualitative and quantitative insight into how the organization's hyperscale delivery performance is trending over time</li>
+          <li>Develop S-curve analyses, productivity trend charts, cost burn rate visualizations, and schedule confidence interval plots — providing the organization's leadership with graphically clear representations of portfolio performance trajectories that support executive briefings, client program reviews, and board-level reporting</li>
+          <li>Collaborate with the Dashboard Developer (Power BI/Tableau) to ensure all advanced analytical models developed in the data layer are correctly connected to front-end dashboard visualizations — providing data model documentation, DAX measure definitions, and data refresh guidance to support seamless integration between the analytical backend and the reporting frontend</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Data Quality, Governance &amp; Integrity</div>
+        <ul class="resp-list">
+          <li>Own the data quality management process for the organization's PMO analytics environment — conducting regular data audits to identify missing records, duplicate entries, calculation inconsistencies, and stale data across all active program datasets, and coordinating remediation with Program Managers and Project Coordinators to maintain data accuracy standards</li>
+          <li>Develop and enforce data quality rules and validation checks within the organization's ETL pipelines — implementing automated data validation logic that flags anomalous submissions, out-of-range values, and logical inconsistencies in incoming project performance data before they are loaded into the PMO analytics environment</li>
+          <li>Maintain the organization's PMO data governance documentation — including data lineage records, source system mapping, field-level definitions, transformation rules, and calculation methodologies for all KPIs and performance metrics reported across the organization's hyperscale portfolio</li>
+          <li>Collaborate with the PMO Compliance Manager to provide data analytics support for governance compliance reporting — building compliance metric calculations, audit completion rate tracking models, and corrective action resolution analytics that support the organization's PMO compliance performance dashboard</li>
+          <li>Support the organization's data security and access control requirements — ensuring PMO analytics data is stored, accessed, and shared in compliance with the organization's information security policies and any client-imposed data confidentiality requirements applicable to hyperscale program performance data</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Benchmarking, Forecasting &amp; Continuous Improvement</div>
+        <ul class="resp-list">
+          <li>Build and maintain the organization's project performance benchmarking database — aggregating historical performance data from completed hyperscale fiber programs to establish baseline productivity benchmarks, cost performance norms, schedule reliability indices, and quality defect rate standards that can be used to calibrate planning assumptions and evaluate active program performance against historical baselines</li>
+          <li>Develop schedule and cost completion forecasting models — using EVM trend data, historical productivity rates, and remaining scope estimates to produce probabilistic completion date and final cost forecasts for active programs that supplement Program Manager estimates with data-driven confidence intervals</li>
+          <li>Analyze resource utilization data across the hyperscale portfolio — tracking labor hour consumption, crew efficiency rates, subcontractor productivity performance, and material usage rates against plan, and producing resource performance analytics that support the Portfolio Manager's capacity planning and workforce demand forecasting processes</li>
+          <li>Conduct post-project performance analytics reviews — comparing planned vs. actual delivery performance across completed hyperscale programs to identify systematic estimation biases, productivity assumptions that consistently prove inaccurate, and delivery phase patterns associated with higher variance risk, and delivering findings to the Governance Manager for incorporation into updated planning benchmarks</li>
+          <li>Stay current with advances in construction data analytics, project performance measurement methodologies, and PMO analytics tool capabilities — evaluating new analytical techniques, Python libraries, SQL optimization approaches, and Power BI features for applicability to the organization's hyperscale PMO analytics environment and recommending improvements to the VP of Program Management</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Stakeholder Support &amp; Tool Administration</div>
+        <ul class="resp-list">
+          <li>Provide analytical support to Program Managers, Portfolio Manager, and senior PMO leadership — responding to data analysis requests with timely, accurate, and clearly communicated findings that directly address the business question being asked, using the most appropriate analytical method for the request</li>
+          <li>Support the PMO Analyst in validating and reconciling portfolio KPI data before weekly and monthly reporting distribution — reviewing calculated metrics for analytical accuracy, flagging data anomalies, and confirming that all dashboard outputs accurately reflect the underlying program performance data</li>
+          <li>Administer the organization's PMO analytics tool environment — maintaining SQL databases, Python scripting environments, Power BI workspaces, and data source connections, and ensuring all analytics infrastructure is functioning correctly, securely, and in compliance with the organization's IT policies</li>
+          <li>Develop and deliver data literacy training for PMO team members — creating guidance materials, data interpretation guides, and short training sessions that help Program Managers, Project Coordinators, and PMO Analysts correctly understand and use the organization's PMO performance data in their day-to-day delivery management activities</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="section-label">Qualifications &amp; Requirements</div>
+      <ul class="qual-list">
+        <li>Must be authorized to work in the United States without current or future visa sponsorship; The organization participates in E-Verify</li>
+        <li>Bachelor's degree in Data Analytics, Information Systems, Statistics, or Computer Science required; Business Analytics accepted with directly relevant data analysis experience; Master's degree in Data Science, Business Analytics, or Information Systems strongly preferred</li>
+        <li>3+ years of progressive data analysis experience — with demonstrated proficiency in SQL query development, Python scripting for data manipulation and analysis, and Power BI report and data model development in a project controls, PMO, or construction analytics environment</li>
+        <li>Experience supporting project performance analytics in a construction, infrastructure, or hyperscale data center PMO environment in the United States is strongly preferred</li>
+        <li>Microsoft Certified: Power BI Data Analyst Associate (PL-300) certification preferred; Google Data Analytics Professional Certificate, CAPM, or PMI-PBA are a strong plus</li>
+        <li>Advanced SQL proficiency — demonstrated ability to write complex multi-table queries, develop stored procedures, build data transformation logic, and optimize query performance against large project performance datasets</li>
+        <li>Proficiency in Python for data analysis — including pandas, NumPy, and data visualization libraries (matplotlib, seaborn, plotly); experience building ETL pipelines and automated data processing scripts is required</li>
+        <li>Advanced Power BI proficiency — including complex DAX measure development, multi-table data model design, drill-through report architecture, row-level security configuration, and Power Query data transformation</li>
+        <li>Working knowledge of earned value management (EVM) concepts — including PV, EV, AC, SPI, CPI, TCPI, EAC, and ETC calculations — sufficient to build accurate EVM analytical models and validate EVM data integrity across program datasets</li>
+        <li>Strong statistical analysis skills — including regression analysis, variance analysis, moving averages, and basic predictive modeling techniques applicable to project performance forecasting</li>
+        <li>Advanced Microsoft Excel proficiency — including pivot tables, Power Query, advanced formula development, and data validation for supplemental analytical and reporting tasks</li>
+        <li>Strong written and verbal communication skills — demonstrated ability to translate complex data findings into clear, non-technical language for Program Manager and executive audiences through structured analytical reports and well-designed visualizations</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-label">Core Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-pill">SQL (Advanced)</span>
+        <span class="skill-pill">Python (pandas / NumPy)</span>
+        <span class="skill-pill">Power BI (DAX &amp; Data Modeling)</span>
+        <span class="skill-pill">ETL Pipeline Development</span>
+        <span class="skill-pill">EVM Data Analysis</span>
+        <span class="skill-pill">Statistical Trend Analysis</span>
+        <span class="skill-pill">Predictive Performance Modeling</span>
+        <span class="skill-pill">Data Quality Management</span>
+        <span class="skill-pill">PMO Data Architecture</span>
+        <span class="skill-pill">S-Curve &amp; Burn Rate Analysis</span>
+        <span class="skill-pill">Productivity Benchmarking</span>
+        <span class="skill-pill">Root Cause Analytics</span>
+        <span class="skill-pill">Microsoft Excel (Advanced)</span>
+        <span class="skill-pill">Power Query</span>
+        <span class="skill-pill">Data Governance &amp; Lineage</span>
+        <span class="skill-pill">Stakeholder Analytics Support</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="f-left">Hyperscale PMO &nbsp;·&nbsp; <strong>Job Description #15 of 18</strong></div>
+    <div class="f-right">April 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
